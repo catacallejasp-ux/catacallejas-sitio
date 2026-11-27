@@ -46,18 +46,18 @@ export const educacion = [
 ];
 
 export const certificaciones: { titulo: string; emisor: string; anio?: string; url?: string }[] = [
-	{ titulo: 'UX Strategy & Business', emisor: 'U. Finis Terrae' },
+	{ titulo: 'UX Strategy & Business', emisor: 'U. Finis Terrae', anio: '2026' },
 	{
 		titulo: 'Design System',
 		emisor: 'Espacio UX',
 		anio: '2025',
 		url: 'https://credsverse.com/credentials/67d32a09-491c-4245-937b-1825d62cbd96',
 	},
-	{ titulo: 'Start writing Prompts', emisor: 'Google', anio: '2025' },
+	{ titulo: 'Start Writing Prompts', emisor: 'Google', anio: '2025' },
 	{ titulo: 'Product Design', emisor: 'Sol Mesz', anio: '2025' },
 	{ titulo: 'Forward Program', emisor: 'McKinsey', anio: '2025' },
-	{ titulo: 'Customer Experience', emisor: 'Coder House', anio: '2023' },
-	{ titulo: 'UX-UI y UX Writing', emisor: 'Coder House', anio: '2022' },
+	{ titulo: 'Customer Experience', emisor: 'Coderhouse', anio: '2023' },
+	{ titulo: 'UX/UI y UX Writing', emisor: 'Coderhouse', anio: '2022' },
 ];
 
 /**
@@ -108,27 +108,38 @@ export const recomendaciones: {
 	},
 ];
 
+/**
+ * From the CV's «Habilidades y herramientas». The CV's «Producto y colaboración» is
+ * split in two tiles (Producto / Colaboración) because the bento has six slots.
+ * Order matters: it maps to the tile styles in SkillsBento.
+ */
 export const especialidades = [
 	{
-		titulo: 'Diseño y prototipado',
-		texto: 'Figma avanzado, wireframing, diseño responsive, prototipado interactivo',
+		titulo: 'Design Systems y UI',
+		texto:
+			'Figma avanzado, auto layout, variables y design tokens, diseño atómico, documentación y handoff, mobile-first, accesibilidad (WCAG)',
 	},
 	{
-		titulo: 'Investigación',
-		texto: 'Entrevistas, encuestas, evaluaciones heurísticas, testing, card sorting',
-	},
-	{ titulo: 'Análisis y medición', texto: 'Maze, Google Analytics, A/B testing, CSAT, NPS' },
-	{
-		titulo: 'IA y automatización',
-		texto: 'ChatGPT, Perplexity, Figma Make, Claude, prompt engineering',
+		titulo: 'Research',
+		texto:
+			'Entrevistas, encuestas, testing de usabilidad, evaluaciones heurísticas, card sorting, tree testing, journey maps',
 	},
 	{
-		titulo: 'Metodologías',
-		texto: 'Design Systems, User-Centered Design, Agile/Scrum, Design Thinking',
+		titulo: 'Datos y medición',
+		texto: 'Maze, Google Analytics, Clarity, Medallia, A/B testing, task success rate, CSAT, NPS',
 	},
 	{
-		titulo: 'Gestión y colaboración',
-		texto: 'Stakeholders, facilitación, Jira, Monday, Trello, Miró',
+		titulo: 'IA y prototipado',
+		texto:
+			'Claude, Claude Code, Figma Make, ChatGPT, Perplexity, prompt engineering, Astro, Warp, GitHub',
+	},
+	{
+		titulo: 'Producto',
+		texto: 'Diseño end-to-end, flujos complejos B2B/SaaS, UX writing, Agile/Scrum',
+	},
+	{
+		titulo: 'Colaboración',
+		texto: 'Stakeholders, facilitación, Jira, Monday, Trello, Miro',
 	},
 ];
 
