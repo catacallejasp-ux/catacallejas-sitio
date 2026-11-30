@@ -1,0 +1,142 @@
+---
+/**
+ * «Cómo instalarla»: one modal <dialog> per page, shared by every skill. Any element
+ * with [data-install-open] (see InstallButton) opens it. Same behaviour as
+ * ContactoModal: focus is trapped inside, Escape, the close button and a click on the
+ * backdrop close it, and focus returns to the button that opened it.
+ */
+interface Props {
+	steps: string[];
+}
+const { steps } = Astro.props;
+---
+
+<dialog class="install" id="instalar-skill" aria-labelledby="instalar-skill-titulo">
+	<div class="install__card">
+		<button type="button" class="install__close" data-install-close>
+			<span class="visually-hidden">Cerrar</span>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+		</button>
+		<h2 class="install__title" id="instalar-skill-titulo">Cómo instalar una skill</h2>
+		<ol class="install__list">
+			{steps.map((paso) => <li>{paso}</li>)}
+		</ol>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('instalar-skill') as HTMLDialogElement | null;
+	if (dialog) {
+		let origen: HTMLElement | null = null;
+		document.querySelectorAll<HTMLButtonElement>('[data-install-open]').forEach((pill) => {
+			pill.hidden = false;
+			pill.addEventListener('click', () => {
+				origen = pill;
+				dialog.showModal();
+			});
+		});
+		dialog.querySelector('[data-install-close]')!.addEventListener('click', () => dialog.close());
+		// A click on the dimmed backdrop lands on the dialog itself.
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('close', () => origen?.focus());
+	}
+</script>
+
+<style>
+	.install {
+		margin: auto;
+		width: min(100% - 2rem, 30rem);
+		max-width: none;
+		max-height: calc(100dvh - 2rem);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--ink);
+	}
+	.install::backdrop {
+		background: rgb(10 8 28 / 0.6);
+		backdrop-filter: blur(3px);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.install[open] {
+			animation: install-in 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+		}
+		@keyframes install-in {
+			from {
+				opacity: 0;
+				transform: translateY(12px) scale(0.98);
+			}
+		}
+	}
+	.install__card {
+		position: relative;
+		padding: clamp(1.5rem, 5vw, 2.25rem);
+		border-radius: var(--radius);
+		background: linear-gradient(90deg, var(--violet-600) 0 6px, transparent 6px), var(--surface);
+		box-shadow:
+			0 1px 2px rgb(20 14 70 / 0.12),
+			0 30px 70px -30px rgb(20 14 70 / 0.6);
+	}
+	.install__close {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.install__close:hover {
+		background: var(--violet-100);
+	}
+	.install__close svg {
+		width: 22px;
+		height: 22px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.install__title {
+		padding-right: 2.75rem;
+		font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.75rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	.install__list {
+		display: grid;
+		gap: 0.85rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: paso;
+	}
+	.install__list li {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--ink-muted);
+		counter-increment: paso;
+	}
+	.install__list li::before {
+		content: counter(paso);
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: var(--lavender-100);
+		color: var(--violet-ink);
+		font-weight: 700;
+		font-size: 0.9rem;
+	}
+</style>

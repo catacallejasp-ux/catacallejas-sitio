@@ -42,9 +42,15 @@ import Icon from './Icon.astro';
 			<slot />
 			{external && !arrow && !icon && <Icon name="external" />}
 			{icon && (
-				<svg class="button__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+				<svg class:list={['button__icon', download && 'button__icon--download']} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
 					<path
-						d={external ? 'M6 14 14 6M7 6h7v7' : 'M4 10h12M11 5l5 5-5 5'}
+						d={
+							download
+								? 'M10 3v9M6 8.5l4 4 4-4M4.5 16.5h11'
+								: external
+									? 'M6 14 14 6M7 6h7v7'
+									: 'M4 10h12M11 5l5 5-5 5'
+						}
 						fill="none"
 						stroke="currentColor"
 						stroke-width="1.8"
@@ -83,6 +89,9 @@ import Icon from './Icon.astro';
 	}
 	.button:hover .button__icon {
 		transform: translateX(3px);
+	}
+	.button:hover .button__icon--download {
+		transform: translateY(2px);
 	}
 	.button__pending {
 		font-size: 0.9rem;

@@ -1,0 +1,254 @@
+---
+/**
+ * Illustrative chat for the «Crear plantillas de marca» skill: a short, made-up
+ * conversation (fictional brand) drawn in HTML, inside the same browser window as
+ * DeviceMockup. Messages appear one after another when the panel is shown; with
+ * prefers-reduced-motion they are all there from the start.
+ */
+interface Props {
+	/** Accessible description of the whole mockup. */
+	label: string;
+	address?: string;
+}
+const { label, address = 'claude.ai' } = Astro.props;
+---
+
+<figure class="chat-mock" aria-label={label} role="img">
+	<div class="browser" aria-hidden="true">
+		<div class="browser__bar">
+			<span class="browser__dots"><i></i><i></i><i></i></span>
+			<span class="browser__address">{address}</span>
+		</div>
+
+		<div class="chat">
+			<div class="msg msg--user" style="--i: 0">
+				<p>Quiero plantillas para las redes de mi cafetería</p>
+				<div class="files">
+					<span class="file">manual-marca.pdf</span>
+					<span class="file">logo.svg</span>
+					<span class="file">@cafe.lumen</span>
+				</div>
+			</div>
+
+			<div class="msg msg--claude" style="--i: 1">
+				<span class="avatar"></span>
+				<div>
+					<p>Revisé tu manual y tu Instagram. ¿Para qué redes quieres las piezas?</p>
+					<div class="options">
+						<span class="option is-on">Instagram</span>
+						<span class="option">LinkedIn</span>
+						<span class="option">TikTok</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="msg msg--user" style="--i: 2">
+				<p>Instagram, y que pueda editarlas en Canva</p>
+			</div>
+
+			<div class="msg msg--claude" style="--i: 3">
+				<span class="avatar"></span>
+				<div>
+					<p>Esta es la línea que propongo:</p>
+					<div class="swatches">
+						<i style="background: #3b2a24"></i>
+						<i style="background: #c8743c"></i>
+						<i style="background: #f3e6d6"></i>
+						<i style="background: #7d9a7a"></i>
+					</div>
+					<div class="tiles">
+						<span class="tile tile--post">
+							<b></b><em></em>
+						</span>
+						<span class="tile tile--carousel">
+							<b></b><em></em><em></em>
+						</span>
+						<span class="tile tile--story">
+							<b></b><em></em>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</figure>
+
+<style>
+	.chat-mock {
+		margin: 0;
+	}
+	.browser {
+		overflow: hidden;
+		border-radius: 14px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		box-shadow: 0 24px 50px -24px rgb(65 51 166 / 0.35);
+	}
+	.browser__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.6rem 0.9rem;
+		background: var(--neutral-100);
+	}
+	.browser__dots {
+		display: flex;
+		gap: 0.35rem;
+	}
+	.browser__dots i {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--neutral-300);
+	}
+	.browser__dots i:first-child {
+		background: var(--violet-300);
+	}
+	.browser__dots i:nth-child(2) {
+		background: var(--teal-300);
+	}
+	.browser__address {
+		flex: 1;
+		padding: 0.2rem 0.8rem;
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--ink-muted);
+		font-size: 0.75rem;
+	}
+
+	.chat {
+		display: grid;
+		gap: 0.75rem;
+		padding: clamp(0.9rem, 2.5vw, 1.2rem);
+		font-size: 0.76rem;
+		line-height: 1.45;
+	}
+	.msg {
+		animation: msg-in 0.5s ease both;
+		animation-delay: calc(var(--i) * 0.9s + 0.2s);
+	}
+	@keyframes msg-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.msg {
+			animation: none;
+		}
+	}
+
+	.msg--user {
+		justify-self: end;
+		max-width: 80%;
+		padding: 0.45rem 0.75rem;
+		border-radius: 12px 12px 4px 12px;
+		background: var(--lavender-100);
+		color: var(--ink);
+	}
+	.msg--claude {
+		display: grid;
+		grid-template-columns: 1.3rem 1fr;
+		gap: 0.6rem;
+		max-width: 92%;
+		color: var(--ink);
+	}
+	.avatar {
+		width: 1.3rem;
+		height: 1.3rem;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--violet-600), var(--teal-500));
+	}
+
+	.files,
+	.options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin-top: 0.35rem;
+	}
+	.file {
+		padding: 0.15rem 0.55rem;
+		border-radius: 6px;
+		background: var(--surface);
+		color: var(--ink-muted);
+		font-size: 0.66rem;
+	}
+	.option {
+		padding: 0.12rem 0.6rem;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		color: var(--ink-muted);
+		font-size: 0.68rem;
+	}
+	.option.is-on {
+		border-color: var(--violet-600);
+		background: var(--violet-600);
+		color: #fff;
+	}
+
+	.swatches {
+		display: flex;
+		gap: 0.25rem;
+		margin-top: 0.35rem;
+	}
+	.swatches i {
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 6px;
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+	}
+
+	/* Template previews: post (square), carousel (square with dots), story (tall). */
+	.tiles {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.4rem;
+		margin-top: 0.45rem;
+	}
+	.tile {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 0.25rem;
+		padding: 0.35rem;
+		border-radius: 6px;
+		background: #f3e6d6;
+		overflow: hidden;
+	}
+	.tile b {
+		display: block;
+		height: 0.3rem;
+		width: 75%;
+		border-radius: 2px;
+		background: #3b2a24;
+	}
+	.tile em {
+		display: block;
+		height: 0.2rem;
+		width: 50%;
+		border-radius: 2px;
+		background: #c8743c;
+	}
+	.tile--post {
+		width: 3.6rem;
+		height: 3.6rem;
+		background: linear-gradient(160deg, #c8743c 0 45%, #f3e6d6 45%);
+	}
+	.tile--carousel {
+		width: 3.6rem;
+		height: 3.6rem;
+		background: #3b2a24;
+		box-shadow: 0.35rem 0.35rem 0 -0.05rem #c8743c;
+	}
+	.tile--carousel b {
+		background: #f3e6d6;
+	}
+	.tile--story {
+		width: 2.5rem;
+		height: 4.4rem;
+		background: linear-gradient(180deg, #7d9a7a 0 55%, #f3e6d6 55%);
+	}
+</style>

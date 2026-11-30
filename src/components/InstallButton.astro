@@ -1,0 +1,44 @@
+---
+/** Pill that opens the shared «Cómo instalar una skill» modal (InstallModal). Hidden
+ * until that modal's script runs, since without JS the dialog cannot open. */
+---
+
+<button type="button" class="install-open" data-install-open hidden>
+	Cómo instalarla
+	<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+		<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+		<path
+			d="M10 9v4.5M10 6.6v.1"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"></path>
+	</svg>
+</button>
+
+<style>
+	.install-open {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 48px;
+		padding: 0.5rem 1.25rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--raised);
+		color: var(--ink);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 0.95rem;
+		cursor: pointer;
+	}
+	.install-open[hidden] {
+		display: none;
+	}
+	.install-open svg {
+		color: var(--violet-ink);
+	}
+	.install-open:hover {
+		color: var(--violet-ink);
+	}
+</style>

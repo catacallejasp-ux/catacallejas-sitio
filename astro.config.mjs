@@ -17,7 +17,7 @@ export default defineConfig({
 	// /hablando is not used: catacallejas.cl/hablando is the talk's own subsite.
 	redirects: {
 		'/aprender': '/hablando-nuestro-trabajo',
-		'/herramientas': '/artefactos',
+		'/artefactos': '/herramientas',
 		'/comunidad': '/sobre-mi',
 		'/comunidad/circulo-de-mujeres': '/sobre-mi/voluntariados/circulo-de-mujeres',
 		'/comunidad/hackaton-ai-2023': '/sobre-mi/voluntariados/hackaton-ai-2023',

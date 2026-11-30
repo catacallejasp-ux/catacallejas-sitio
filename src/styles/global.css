@@ -397,7 +397,7 @@ a {
 }
 
 /* First section right under a PageIntro without divider: a full section gap there
-   reads as empty space. Shared by Hablando and Artefactos so both start at the same height. */
+   reads as empty space. Shared by Hablando and Herramientas so both start at the same height. */
 .section--after-intro {
 	padding-top: clamp(1rem, 3vw, 2rem);
 }

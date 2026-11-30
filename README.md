@@ -17,7 +17,7 @@ pnpm dev        # http://localhost:4321
 | -------------------------------------- | -------------------------------------------------- | ---------------------------------------------- |
 | `/`                                    | Inicio                                             | `src/pages/index.astro`                        |
 | `/hablando-nuestro-trabajo`            | Hablando (la charla, su presentación y artefacto)  | `src/pages/hablando-nuestro-trabajo.astro`     |
-| `/artefactos`                          | Artefactos                                         | `src/pages/artefactos.astro`                   |
+| `/herramientas`                        | Herramientas (artefactos y skills)                 | `src/pages/herramientas.astro`                 |
 | `/sobre-mi`                            | Sobre mí                                           | `src/pages/sobre-mi/index.astro`               |
 | `/sobre-mi/proyectos/<proyecto>`       | Cada proyecto                                      | `src/pages/sobre-mi/proyectos/[id].astro`      |
 | `/sobre-mi/voluntariados/<iniciativa>` | Cada voluntariado o iniciativa                     | `src/pages/sobre-mi/voluntariados/[id].astro`  |

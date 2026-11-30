@@ -233,7 +233,7 @@ export const novedades: {
 	},
 ];
 
-/** Herramienta «Revisa tu pitch» (página /artefactos, Hablando y destacado del inicio). */
+/** Herramienta «Revisa tu pitch» (página /herramientas, Hablando y destacado del inicio). */
 export const revisaTuPitch = {
 	titulo: 'Revisa tu pitch',
 	// Claude artifact; it cannot be embedded, so it opens in a new tab.
@@ -246,7 +246,7 @@ export const revisaTuPitch = {
 };
 
 /**
- * Other artifacts on /artefactos, under «Revisa tu pitch». `icono` is inline SVG
+ * Other artifacts on /herramientas, under «Revisa tu pitch». `icono` is inline SVG
  * on a 32 × 32 grid (stroke icons, drawn with currentColor).
  */
 export const otrosArtefactos = [
@@ -268,6 +268,33 @@ export const otrosArtefactos = [
 		icono:
 			'<rect x="5" y="4" width="16" height="22" rx="2"/><path d="M9 10h8M9 14h8M9 18h4"/><rect x="19" y="20" width="9" height="8" rx="1.5"/><path d="M21 20v-2a2.5 2.5 0 0 1 5 0v2"/>',
 	},
+];
+
+/**
+ * Skills on /herramientas (tab «Skills»), each shown as a full-width band like
+ * «Revisa tu pitch». `archivo` is the .skill package from ~/Documents/Skills,
+ * copied to public/skills/ and offered as a download.
+ */
+export const skills = [
+	{
+		titulo: 'Crear plantillas de marca',
+		pasos: [
+			'Comparte tu marca y elige tus redes',
+			'Aprueba la propuesta de diseño',
+			'Recibe plantillas editables, listas para usar',
+		],
+		archivo: '/skills/crear-plantillas-marca.skill',
+		mockup:
+			'Ejemplo de conversación: una persona pide plantillas para su cafetería y adjunta su manual y logo; Claude pregunta para qué redes, ella elige Instagram y Canva, y Claude propone una paleta y tres plantillas (publicación, carrusel e historia).',
+	},
+];
+
+/** How to install any skill; the shared «Cómo instalar una skill» modal on /herramientas. */
+export const instalarSkill = [
+	'Descarga el archivo .skill',
+	'En Claude, abre Configuración y entra a la sección Skills',
+	'Sube el archivo y actívala',
+	'Pídele a Claude la tarea y la skill se usará sola',
 ];
 
 /** Clients listed in the handoff (§6.5). Not shown as a strip; used for the hero figure. */
